@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["shared", "server", "client"]
+default-members = ["client"]
+
+[workspace.dependencies]
+shared = { path = "shared" }
+serde = { version = "1.0", features = ["derive"] }
+postcard = { version = "1.1", features = ["use-std"] }
+macroquad = "0.4"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
